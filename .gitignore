@@ -1,0 +1,18 @@
+# key files: never in git
+.env
+*.pem
+*.key
+
+# data and logs
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.log
+*.log.*
+*.stats.json
+
+# virtualenvs, caches
+.venv/
+__pycache__/
+*.pyc

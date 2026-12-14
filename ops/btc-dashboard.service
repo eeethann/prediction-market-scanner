@@ -1,0 +1,24 @@
+[Unit]
+Description=BTC 15m scanner web dashboard (port 8080)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/code
+ExecStart=%h/code/.venv/bin/python -u %h/code/dashboard.py
+Restart=always
+RestartSec=5
+# the stats job is CPU heavy; keep it behind the collector
+Nice=10
+IOSchedulingClass=idle
+# stats only when the page's "Refresh stats" button is pressed (TTL=0); results cached in btc_scanner.db.stats.json
+Environment=BTC_DASHBOARD_TTL=0
+Environment=BTC_DASHBOARD_MAX_RSS_MB=700
+# at most one core (the full refresh now runs eleven simulations per asset), and lose every contest with the collector (cpu controller is delegated to user units)
+CPUQuota=100%
+CPUWeight=20
+# honoured only once ops/install-pi-tuning.sh has delegated the memory controller; harmless otherwise
+MemoryMax=1500M
+
+[Install]
+WantedBy=default.target

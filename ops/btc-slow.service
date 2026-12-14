@@ -1,0 +1,21 @@
+[Unit]
+Description=Slow Kalshi markets recorder: liquidity-reward sample and weather brackets (read-only, no key)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/code
+ExecStart=%h/code/.venv/bin/python -u %h/code/slow_scanner.py
+Restart=always
+RestartSec=30
+Environment=PYTHONUNBUFFERED=1
+Environment=SLOW_LIP_SAMPLE=100 SLOW_BOOK_EVERY=240 SLOW_PRINTS_EVERY=900
+Environment="SLOW_RUN_NOTE=2026-11-15: sample widened to 100 liquidity markets for rule Q, books 240 s, prints 900 s"
+Nice=10
+CPUWeight=20
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

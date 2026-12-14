@@ -1,0 +1,5 @@
+httpx
+websockets
+cryptography   # only for the Kalshi websocket key
+orjson         # optional: faster JSON
+uvloop         # optional: faster event loop

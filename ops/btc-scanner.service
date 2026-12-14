@@ -1,0 +1,23 @@
+[Unit]
+Description=BTC 15m Kalshi/Polymarket cross-platform scanner (read-only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/code
+ExecStart=%h/code/.venv/bin/python -u %h/code/btc_scanner.py
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+# win every CPU and disk contest with the dashboard (negative nice / realtime I/O would need root)
+CPUWeight=400
+IOSchedulingClass=best-effort
+IOSchedulingPriority=0
+EnvironmentFile=-%h/code/.env
+# journald already timestamps lines; keep python's own format for `btc_scanner.log`
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

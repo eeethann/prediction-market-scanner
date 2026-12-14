@@ -1,0 +1,22 @@
+[Unit]
+Description=Kalshi crypto strike-ladder collector (read-only), companion to btc-scanner
+After=network-online.target btc-scanner.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/code
+ExecStart=%h/code/.venv/bin/python -u %h/code/ladder_scanner.py
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+# below the 15-minute scanner (400), above the dashboard (20)
+CPUWeight=200
+IOSchedulingClass=best-effort
+IOSchedulingPriority=2
+EnvironmentFile=-%h/code/.env
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
